@@ -1,0 +1,82 @@
+{
+  "repository": "https://github.com/nguyenhonggiang2407/Yang",
+  "files": [
+    {
+      "sourceCommit": "3078d5d6c31fa48eb1b9217f422d88a9d19176d1",
+      "source": "README.md",
+      "preserved": "legacy/original/README.md",
+      "gitBlob": "e7b30a1dc087e7c1193bc9825909096be662b1ce",
+      "sha256": "8ab109fe1c55b4c78c986da1478ab78c8fa36959f1425876d976303220ae68ec"
+    },
+    {
+      "sourceCommit": "3078d5d6c31fa48eb1b9217f422d88a9d19176d1",
+      "source": "src/Chat/Chat_Client.java",
+      "preserved": "legacy/original/src/Chat/Chat_Client.java",
+      "gitBlob": "f33d94a24808cfbeb6951ddaf838fd10146e4bc1",
+      "sha256": "fd68c6d9e14751c282a7baf097c3875763f85274eb47ffc52afcbcf1078fe0e0"
+    },
+    {
+      "sourceCommit": "3078d5d6c31fa48eb1b9217f422d88a9d19176d1",
+      "source": "src/Chat/Chat_Server.java",
+      "preserved": "legacy/original/src/Chat/Chat_Server.java",
+      "gitBlob": "243951c43fcb57d3ecab4b06c96457e97a7735c0",
+      "sha256": "2af7822ce8d4c393c177e8becdf2ee8950a0de9b412d82f93d078de7d2b1efbd"
+    },
+    {
+      "sourceCommit": "3078d5d6c31fa48eb1b9217f422d88a9d19176d1",
+      "source": "src/mychatapplication/MyChatApplication.java",
+      "preserved": "legacy/original/src/mychatapplication/MyChatApplication.java",
+      "gitBlob": "123433b71b66c124183957b08367f1484f6c28f2",
+      "sha256": "76569d8078000cdde6c2084466c7da8bbb10fc0349265ae9fb55c1808bb57a4a"
+    },
+    {
+      "sourceCommit": "3078d5d6c31fa48eb1b9217f422d88a9d19176d1",
+      "source": "src/Chat/Chat_Client.form",
+      "preserved": "legacy/original/src/Chat/Chat_Client.form",
+      "gitBlob": "e8b60221dcbc4e13ee7b4a61fce3c85c55ee4fd3",
+      "sha256": "b57af633b431dca2618af139106a9a2e85484f6d99102e48f1b698d0591a8e4c"
+    },
+    {
+      "sourceCommit": "3078d5d6c31fa48eb1b9217f422d88a9d19176d1",
+      "source": "src/Chat/Chat_Server.form",
+      "preserved": "legacy/original/src/Chat/Chat_Server.form",
+      "gitBlob": "c2977ef8567e955fcedf1e00e29a57a9a6c3486c",
+      "sha256": "2f11c78e3cae169efcf438cfea35a1e2d44b6932788cf1eb556ae0a2f2adad38"
+    },
+    {
+      "sourceCommit": "3078d5d6c31fa48eb1b9217f422d88a9d19176d1",
+      "source": "nbproject/project.properties",
+      "preserved": "legacy/original/nbproject/project.properties",
+      "gitBlob": "24002b5f680d7e177a53e229034b3ed6c76ea3a9",
+      "sha256": "566f4dcdae248df783543dcb4f2ce7058ab6332770e0813587e9d1afe6ffe25d"
+    },
+    {
+      "sourceCommit": "2017a9839983eab4e43706e34212315fe6a01384",
+      "source": "README.md",
+      "preserved": "legacy/launcher-branch/README.md",
+      "gitBlob": "5d0636a5e33df2a5425710ca97f2a68813083305",
+      "sha256": "ccb9e14df6559357df7efc23397cc359964d2100043d89f31c9726300b619078"
+    },
+    {
+      "sourceCommit": "2017a9839983eab4e43706e34212315fe6a01384",
+      "source": "src/Chat/Chat_Client.java",
+      "preserved": "legacy/launcher-branch/src/Chat/Chat_Client.java",
+      "gitBlob": "05650c896c79eaad8ab374e94fb5c0287e785276",
+      "sha256": "124235f7089799a9ef38fe9fd602f02c9295340abe6ba4d68d3ee230ce8d1a09"
+    },
+    {
+      "sourceCommit": "2017a9839983eab4e43706e34212315fe6a01384",
+      "source": "src/Chat/Chat_Server.java",
+      "preserved": "legacy/launcher-branch/src/Chat/Chat_Server.java",
+      "gitBlob": "044e2e92d9d639e1f86761dde091009001727309",
+      "sha256": "4998f39ea3d9175e29582f5137f4d11c9c7a2932b6ffda9b7bfe9849d9db722e"
+    },
+    {
+      "sourceCommit": "2017a9839983eab4e43706e34212315fe6a01384",
+      "source": "src/mychatapplication/MyChatApplication.java",
+      "preserved": "legacy/launcher-branch/src/mychatapplication/MyChatApplication.java",
+      "gitBlob": "049e05332c35919a5c058310e6bb38bcd3dafe2b",
+      "sha256": "56f5896c8334e25778a9b54d98f8b94a5612100db38e441d40f41a5342366ea9"
+    }
+  ]
+}

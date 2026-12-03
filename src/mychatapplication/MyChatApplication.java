@@ -14,7 +14,8 @@ public class MyChatApplication {
      * @param args the command line arguments
      */
     public static void main(String[] args) {
-        // TODO code application logic here
+        // Original NetBeans entry point retained; the runnable upgrade is YangChat.
+        yangchat.YangChat.main(args);
     }
     
 }

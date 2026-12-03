@@ -1,55 +1,84 @@
-# Java Swing TCP Chat
+# YangChat — Chat nhóm nhỏ bằng Java Swing & TCP
 
-Dự án học tập Java desktop với hai cửa sổ chat dùng Swing và TCP socket.
-Tên repository là **Yang**; tên project NetBeans bên trong là `MyChatApplication`.
-Đây không phải website hoặc ứng dụng chat nhiều người dùng.
+Phát triển trực tiếp từ repo **Yang**, giữ lịch sử, tác giả, form NetBeans và
+[bản nguồn cũ](legacy/README.md). Một server, một phòng, tối đa 16 client.
+Đây là ứng dụng desktop; bản tải thử sẽ nằm trong
+[GitHub Releases](https://github.com/nguyenhonggiang2407/Yang/releases).
 
-## Source hiện có
+## Tải và chạy
 
-- `src/Chat/Chat_Server.java`: tạo cửa sổ server, lắng nghe cổng TCP 1201 và nhận một client.
-- `src/Chat/Chat_Client.java`: kết nối `127.0.0.1:1201`, gửi/nhận chuỗi qua `writeUTF/readUTF`.
-- `src/mychatapplication/MyChatApplication.java`: main mặc định hiện còn trống.
-- `src/Chat/*.form`: cấu hình GUI Builder, cần giữ khi sửa layout trong NetBeans.
-- `nbproject/`, `build.xml`: cấu hình NetBeans/Ant. Source/target hiện đặt Java 23.
+**Windows x64:** tải `YangChat-1.0.0-windows-x64.zip`, giải nén **toàn bộ** rồi mở
+`YangChat.exe`. Bản portable kèm Java runtime, không cần cài Java/admin/MSI.
+Giữ `app/` và `runtime/` cạnh exe. Bản build chưa ký số; không cần đổi cài đặt
+bảo mật để đọc source hoặc dùng bản JAR với Java đã có.
 
-## Chạy bằng NetBeans
+1. Chọn **Mở máy chủ**, giữ cổng `1201`, bấm **Mở phòng**.
+2. Chọn **Mở client** nhiều lần (hoặc chạy exe lần nữa), nhập tên khác nhau như
+   An, Binh, Chi và bấm **Kết nối**. Giữ máy chủ `127.0.0.1`, cùng cổng server.
+3. **Enter** gửi, **Shift+Enter** xuống dòng, **Ctrl+L** chuyển tới ô nhập.
+   **Rời phòng** giữ hội thoại/bản nháp trong cửa sổ; **Kết nối** để vào lại.
+4. Dừng server hoặc đóng cửa sổ server để kết thúc phòng. Client hiện mất kết nối,
+   ngừng gửi và cho kết nối lại sau khi server được mở lại.
 
-1. Mở thư mục project bằng NetBeans và chọn JDK 23 để khớp cấu hình hiện có.
-2. Chạy riêng `Chat.Chat_Server` trước.
-3. Chạy riêng `Chat.Chat_Client` trên cùng máy.
-4. Gõ và gửi tin ở hai cửa sổ. Chưa có chế độ tự khởi chạy cả hai từ main mặc định.
+**Bản JAR đa nền tảng:** tải `YangChat-1.0.0-jar.zip`, giải nén và dùng launcher
+`.cmd` (Windows) / `.sh` (Linux/macOS), hoặc `java -jar YangChat.jar`.
+Cần **Java 17+ có hỗ trợ desktop**, không dùng headless JRE. Native Windows và
+Linux/Xvfb được kiểm tra riêng; không coi đây là bản native macOS đã kiểm thử.
 
-Không chỉ bấm Run Project rồi coi cửa sổ trống là lỗi mạng: entry point cấu hình
-hiện tại là `mychatapplication.MyChatApplication`, chưa mở cửa sổ chat.
+## Chức năng và cách xử lý lỗi
 
-## Biên dịch trực tiếp
+- Phòng chung nhiều client, danh sách thành viên cập nhật khi vào/rời, tên duy nhất.
+- Tin Unicode, thời gian server, hiển thị dạng văn bản; không chạy HTML người gửi.
+- Trạng thái kết nối rõ; lỗi tên trùng, địa chỉ/cổng, server ngừng hiện ngay cửa sổ.
+- Kết nối lại thủ công; không tự gửi lại tin có kết quả chưa chắc chắn.
+- Bản nháp được giữ đến khi nhận echo từ server. Echo chưa chứng minh mọi người
+  đã đọc tin. Tin chưa xác nhận không được tự coi là đã giao thành công.
+- Giao diện thu gọn, danh sách thành viên, thao tác bàn phím và đóng cửa sổ sạch.
+- Socket đọc/ghi ngoài Swing EDT, hàng gửi có giới hạn để client chậm không giữ cả phòng.
 
-Source không cần thư viện ngoài JDK. Ví dụ PowerShell khi JDK đã có trên PATH:
+## Chạy từ source
 
-```powershell
-javac -encoding UTF-8 -d out src/mychatapplication/MyChatApplication.java src/Chat/ServerSocket.java src/Chat/Chat_Server.java src/Chat/Chat_Client.java
-java -cp out Chat.Chat_Server
-# Mở terminal thứ hai:
-java -cp out Chat.Chat_Client
+Cần JDK 17+, Maven 3.9+:
+
+```sh
+git clone https://github.com/nguyenhonggiang2407/Yang.git
+cd Yang
+mvn verify
+java -jar target/YangChat.jar
 ```
 
-Ngày 03/11/2026, lệnh biên dịch bốn source trên đã chạy với JDK 17.0.21 và trả
-exit code 0. Điều này xác nhận cú pháp/source có thể biên dịch trên JDK 17;
-không có nghĩa cấu hình NetBeans target 23 đã được đổi hoặc Ant build đã được thử.
-Không sử dụng các `.class` cũ trong `build/` làm bằng chứng build mới.
+Chạy riêng vai trò từ terminal (không tự mở LAN):
 
-## Giới hạn
+```sh
+java -jar target/YangChat.jar --server --start --port 1201
+java -jar target/YangChat.jar --client --name An --connect
+java -jar target/YangChat.jar --client --name Binh --connect
+java -jar target/YangChat.jar --client --name Chi --connect
+```
 
-Chưa có xác thực, TLS, lưu lịch sử, reconnect hoặc server nhiều client.
-Các catch block đang bỏ qua lỗi, cập nhật Swing từ vòng đọc mạng cần được rà soát
-trước khi phát triển tiếp. Chưa kiểm thử tương tác GUI hoặc trao đổi tin end-to-end
-trong đợt audit; chưa có bộ test tự động. Cổng 1201 phải trống để chạy thử.
+Trên CI Linux, `xvfb-run -a mvn verify -Djava.awt.headless=false` chạy cả Swing test.
+Headless thực chỉ chạy test TCP và bỏ qua GUI; không dùng số test đó để khẳng định
+đã thử desktop. NetBeans vẫn có source/form cũ; cấu hình Java 17 và main YangChat.
+Build Maven không sử dụng `.class` có sẵn trong lịch sử `build/`.
 
-`build/` và `nbproject/private/` đã được theo dõi từ lịch sử cũ; đợt này giữ nguyên
-để tránh xóa source/artifact không có căn cứ. `.gitignore` chỉ hạn chế file mới phát sinh.
+## LAN và giới hạn
 
-## Nguồn và giấy phép
+Mặc định server chỉ bind **127.0.0.1**. Chỉ bật ô **Cho phép LAN** trước khi mở phòng
+(hoặc `--server --start --lan`). Client khác dùng `--host <địa-chỉ-LAN-máy-chủ>` và
+cùng cổng. Nếu firewall chặn, nhờ người quản trị mạng kiểm tra; app không đổi rule.
+**Chưa có xác thực/TLS**: chỉ dùng dữ liệu thử trong mạng nội bộ tin cậy, không
+forward port/router ra Internet. Chưa kiểm thử LAN trên nhiều máy thật.
 
-Source hiện có comment GUI Builder và `@author Admin`; chúng được giữ nguyên.
-Chưa có LICENSE/NOTICE xác định quyền tái sử dụng toàn bộ dự án.
-Không tự gán giấy phép hoặc khẳng định toàn bộ code là tác phẩm gốc của một tác giả mới.
+Tên tối đa 20 đơn vị UTF-16; tin tối đa 1.000; tối đa 16 thành viên. Chỉ một phòng,
+không file, tài khoản, đồng bộ, server đám mây hoặc lịch sử bền vững. Hội thoại/bản
+nháp mất khi đóng cửa sổ; transcript rất dài được rút gọn trong bộ nhớ.
+
+## Kiểm thử, nguồn và giấy phép
+
+[Báo cáo kiểm thử và ảnh đang chạy](docs/VALIDATION.md) ·
+[Kiến trúc/protocol](docs/ARCHITECTURE.md) · [Nguồn cũ](legacy/README.md) ·
+[Thông báo nguồn](THIRD_PARTY_NOTICES.md) · [MIT phạm vi mã mới](LICENSE)
+
+Ghi chú `@author Admin`, form và tác giả Git cũ được giữ. Mã mới có hỗ trợ AI;
+không gán lại quyền tác giả của mã kế thừa. Runtime Windows giữ giấy phép riêng
+trong `runtime/legal`. Không có ảnh/font bên ngoài trong ứng dụng.

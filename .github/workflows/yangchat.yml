@@ -1,0 +1,67 @@
+name: YangChat build and tests
+on:
+  push:
+    branches: [master, 'feat/yangchat-*']
+    paths-ignore: ['README.md', 'docs/**']
+  workflow_dispatch:
+    inputs:
+      windows_package:
+        description: Build the Windows x64 portable package after verification
+        required: false
+        default: false
+        type: boolean
+permissions:
+  contents: read
+concurrency:
+  group: yangchat-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+          cache: maven
+      - name: Build and test real sockets and Swing under Xvfb
+        run: xvfb-run -a mvn -B verify -DsourceRevision=${{ github.sha }} -Djava.awt.headless=false
+      - name: Build Java 17+ download ZIP
+        run: python3 scripts/package-jar.py --version 1.0.0 --revision '${{ github.sha }}'
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: yangchat-test-reports
+          path: target/surefire-reports
+      - uses: actions/upload-artifact@v4
+        with:
+          name: yangchat-java17-download
+          path: |
+            target/YangChat.jar
+            target/release/YangChat-1.0.0-jar.zip
+            target/release/YangChat-1.0.0-jar.zip.json
+  windows-package:
+    if: github.event_name == 'workflow_dispatch' && inputs.windows_package
+    needs: verify
+    runs-on: windows-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+          cache: maven
+      - name: Build verified source for Windows
+        run: mvn -B package -DskipTests -DsourceRevision=${{ github.sha }}
+      - name: Package executable with desktop runtime and legal notices
+        shell: pwsh
+        run: ./scripts/package-windows.ps1 -JdkHome $env:JAVA_HOME -SourceRevision '${{ github.sha }}' -Version 1.0.0
+      - uses: actions/upload-artifact@v4
+        with:
+          name: yangchat-windows-x64-download
+          path: |
+            target/release/YangChat-1.0.0-windows-x64.zip
+            target/release/YangChat-1.0.0-windows-x64.zip.json

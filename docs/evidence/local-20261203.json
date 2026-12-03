@@ -1,0 +1,51 @@
+{
+  "checkedAt": "2026-12-03T07:00:22.154931+00:00",
+  "baseCommit": "3078d5d6c31fa48eb1b9217f422d88a9d19176d1",
+  "command": "mvn verify (Java17, real Windows desktop)",
+  "tests": [
+    {
+      "name": "yangchat.LegacySourceTest",
+      "tests": "1",
+      "errors": "0",
+      "failures": "0",
+      "skipped": "0"
+    },
+    {
+      "name": "yangchat.net.TransportTest",
+      "tests": "15",
+      "errors": "0",
+      "failures": "0",
+      "skipped": "0"
+    },
+    {
+      "name": "yangchat.ui.DesktopFlowTest",
+      "tests": "2",
+      "errors": "0",
+      "failures": "0",
+      "skipped": "0"
+    }
+  ],
+  "totalPassed": 18,
+  "zeroSkipped": true,
+  "sourceSHA256LF": {
+    "src/yangchat/net/ChatClient.java": "cbda287b4d7095d87e9d8d479a0567497c01381fbcab5172751cc73bddef4055",
+    "src/yangchat/net/ChatEvent.java": "65a6db7635848e883a80e109392f58631976975b430b5907f8e6de9896cb550e",
+    "src/yangchat/net/ChatServer.java": "1968895795ab4bbc8f2c2c6144a88bb020c85f779042351733e11b51eaf9424c",
+    "src/yangchat/net/Protocol.java": "d43cd27a7fcc093ef65c8aa959bc2cd8968e37751b7745f82ffa3a01bc361d78",
+    "src/yangchat/ui/ClientFrame.java": "40e74841ee1e5c5ea6f190953893e773563d948b8963263874d61c6f7b31eb71",
+    "src/yangchat/ui/ServerFrame.java": "a5805fc06b0b78ff066a1f6f1dc1b3ce1c1715f287c9043e0b3098a206cf67f8",
+    "src/yangchat/ui/Theme.java": "2184566c8c90fb28c29dc11f2fd6288e2797245c16e5ee3f3969c0b3d26e4619",
+    "src/yangchat/YangChat.java": "8d5a76738df246b57c52130d2e1fee26efb2604482f52965fdb60ba2e0874da9"
+  },
+  "scope": [
+    "real loopback TCP with at least three clients",
+    "three Swing clients plus server in a controlled desktop test",
+    "leave/rejoin/window close/server stop/restart",
+    "UI draft and server echo handling",
+    "exact hash verification of 11 preserved legacy source files"
+  ],
+  "limits": [
+    "manual extracted portable EXE run and screenshots recorded separately",
+    "no real multi-machine LAN, hostile traffic or public Internet validation"
+  ]
+}
