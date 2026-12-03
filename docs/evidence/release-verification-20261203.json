@@ -1,0 +1,69 @@
+{
+  "checkedAt": "2026-12-03T07:15:10.120905+00:00",
+  "applicationCommit": "56d2459e59f094092a981a5babfea04c613b68db",
+  "documentationCommit": "4f0d7e3316274eed83c891fad4d42f08556d8839",
+  "ci": "https://github.com/nguyenhonggiang2407/Yang/actions/runs/47054433036",
+  "tests": {
+    "total": 18,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "tcp": 15,
+    "swing": 2,
+    "legacy": 1,
+    "platforms": [
+      "Windows desktop JDK17",
+      "Linux Xvfb CI"
+    ]
+  },
+  "portableRun": {
+    "fromExtractedZIP": true,
+    "serverProcesses": 1,
+    "clientProcesses": 3,
+    "address": "127.0.0.1:1201",
+    "actualUnicodeMessages": true,
+    "allThreeReceived": true,
+    "membershipObserved": [
+      3,
+      2,
+      3
+    ],
+    "processCloseAndRelaunchUsedForPortableRejoin": true,
+    "abruptServerStopErrorAndDisabledSendObserved": true,
+    "inWindowLeaveRejoinAndGracefulRestartCoveredBySwingTests": true,
+    "onlyFictionalData": true,
+    "testProcessesClosed": true
+  },
+  "assembly": [
+    {
+      "archive": "YangChat-1.0.0-windows-x64.zip",
+      "testedOriginalSHA256": "3fcfd89210ae08e1c9760203a4e81f72f2baf4ea49d37a7cde31cb00082a9036",
+      "unchangedNonDocumentationEntries": 148,
+      "allBinariesAndRuntimeByteIdentical": true
+    },
+    {
+      "archive": "YangChat-1.0.0-jar.zip",
+      "testedOriginalSHA256": "a2b20a1b5c1bbfbdbd9e1963a73e784d2529857317bf0e40e173d8683b0754e9",
+      "unchangedNonDocumentationEntries": 7,
+      "allBinariesAndRuntimeByteIdentical": true
+    }
+  ],
+  "assets": [
+    {
+      "name": "YangChat-1.0.0-windows-x64.zip",
+      "bytes": 29644812,
+      "sha256": "5a45032f4171caf964dc552915c6b3c77db5617a8e4242a71ab9ec7d1d64441a"
+    },
+    {
+      "name": "YangChat-1.0.0-jar.zip",
+      "bytes": 302561,
+      "sha256": "e51f51f05cad9f7aa022f7f0bb9bb87bf26e8ecc0a5d10ac53df5f1352564c0e"
+    }
+  ],
+  "limits": [
+    "Windows x64 portable is unsigned",
+    "Java ZIP needs Java17+ desktop runtime",
+    "no authentication/TLS/durable history/cloud server",
+    "physical multi-machine LAN and native macOS not tested"
+  ]
+}

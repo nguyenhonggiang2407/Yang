@@ -3,7 +3,7 @@
 Phát triển trực tiếp từ repo **Yang**, giữ lịch sử, tác giả, form NetBeans và
 [bản nguồn cũ](https://github.com/nguyenhonggiang2407/Yang/tree/master/legacy). Một server, một phòng, tối đa 16 client.
 Đây là ứng dụng desktop; bản tải thử nằm trong
-[GitHub Releases](https://github.com/nguyenhonggiang2407/Yang/releases).
+[GitHub Release YangChat 1.0.0](https://github.com/nguyenhonggiang2407/Yang/releases/tag/yangchat-v1.0.0).
 
 ![YangChat chạy thật: ba thành viên và hội thoại thử](docs/screenshots/client-chi-three-members.jpg)
 
@@ -14,7 +14,7 @@ và thông báo khi server dừng. [Bằng chứng và phạm vi kiểm tra](doc
 
 ## Tải và chạy
 
-**Windows x64:** tải `YangChat-1.0.0-windows-x64.zip`, giải nén **toàn bộ** rồi mở
+**Windows x64:** [tải bản portable kèm Java](https://github.com/nguyenhonggiang2407/Yang/releases/download/yangchat-v1.0.0/YangChat-1.0.0-windows-x64.zip), giải nén **toàn bộ** rồi mở
 `YangChat.exe`. Bản portable kèm Java runtime, không cần cài Java/admin/MSI.
 Giữ `app/` và `runtime/` cạnh exe. Bản build chưa ký số; không cần đổi cài đặt
 bảo mật để đọc source hoặc dùng bản JAR với Java đã có.
@@ -27,10 +27,15 @@ bảo mật để đọc source hoặc dùng bản JAR với Java đã có.
 4. Dừng server hoặc đóng cửa sổ server để kết thúc phòng. Client hiện mất kết nối,
    ngừng gửi và cho kết nối lại sau khi server được mở lại.
 
-**Bản JAR đa nền tảng:** tải `YangChat-1.0.0-jar.zip`, giải nén và dùng launcher
+**Bản JAR đa nền tảng:** [tải ZIP Java 17+](https://github.com/nguyenhonggiang2407/Yang/releases/download/yangchat-v1.0.0/YangChat-1.0.0-jar.zip), giải nén và dùng launcher
 `.cmd` (Windows) / `.sh` (Linux/macOS), hoặc `java -jar YangChat.jar`.
 Cần **Java 17+ có hỗ trợ desktop**, không dùng headless JRE. Native Windows và
 Linux/Xvfb được kiểm tra riêng; không coi đây là bản native macOS đã kiểm thử.
+
+[SHA256SUMS.txt](https://github.com/nguyenhonggiang2407/Yang/releases/download/yangchat-v1.0.0/SHA256SUMS.txt)
+và [verification.json](https://github.com/nguyenhonggiang2407/Yang/releases/download/yangchat-v1.0.0/verification.json)
+đi kèm Release. Đã tải lại cả bốn tệp công khai: HTTP 200 và checksum khớp
+([bằng chứng](docs/evidence/release-public-20261203.json)).
 
 ## Chức năng và cách xử lý lỗi
 

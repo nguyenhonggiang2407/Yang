@@ -50,6 +50,18 @@ artwork, image edit or screenshot of another application is included.
 
 ## Release scope and remaining limits
 
+[Public Release yangchat-v1.0.0](https://github.com/nguyenhonggiang2407/Yang/releases/tag/yangchat-v1.0.0)
+is published as a portfolio-demo prerelease, with Windows portable ZIP,
+Java ZIP, SHA256SUMS and verification.json. All four assets were independently
+downloaded without authentication: HTTP 200, byte counts and SHA-256 matched.
+[Public verification](evidence/release-public-20261203.json) ·
+[Binary/documentation assembly record](evidence/release-verification-20261203.json).
+
+The final ZIPs retain every tested executable/JAR/runtime entry byte-for-byte;
+only public documentation/images were refreshed from commit `4f0d7e3`.
+148 Windows and 7 Java non-documentation entries were checked. The tag and JAR
+manifest point to application source `56d2459`; documentation revision is separate.
+
 Download/install guidance is in the README and packaged RUN-ME.txt. Release
 verification metadata records application revision, documentation revision,
 checksums and the portable session above. Final archive assembly can update
