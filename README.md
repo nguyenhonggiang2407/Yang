@@ -1,9 +1,16 @@
 # YangChat — Chat nhóm nhỏ bằng Java Swing & TCP
 
 Phát triển trực tiếp từ repo **Yang**, giữ lịch sử, tác giả, form NetBeans và
-[bản nguồn cũ](legacy/README.md). Một server, một phòng, tối đa 16 client.
-Đây là ứng dụng desktop; bản tải thử sẽ nằm trong
+[bản nguồn cũ](https://github.com/nguyenhonggiang2407/Yang/tree/master/legacy). Một server, một phòng, tối đa 16 client.
+Đây là ứng dụng desktop; bản tải thử nằm trong
 [GitHub Releases](https://github.com/nguyenhonggiang2407/Yang/releases).
+
+![YangChat chạy thật: ba thành viên và hội thoại thử](docs/screenshots/client-chi-three-members.jpg)
+
+**Đã kiểm tra:** [CI 18/18 test](https://github.com/nguyenhonggiang2407/Yang/actions/runs/47054433036)
+ở commit ứng dụng `56d2459`, không skip; bản Windows portable đã chạy từ ZIP
+giải nén với một server và ba client. Đã xác minh gửi/nhận Unicode, rời/vào lại
+và thông báo khi server dừng. [Bằng chứng và phạm vi kiểm tra](docs/VALIDATION.md).
 
 ## Tải và chạy
 
@@ -76,7 +83,7 @@ nháp mất khi đóng cửa sổ; transcript rất dài được rút gọn tro
 ## Kiểm thử, nguồn và giấy phép
 
 [Báo cáo kiểm thử và ảnh đang chạy](docs/VALIDATION.md) ·
-[Kiến trúc/protocol](docs/ARCHITECTURE.md) · [Nguồn cũ](legacy/README.md) ·
+[Kiến trúc/protocol](docs/ARCHITECTURE.md) · [Nguồn cũ](https://github.com/nguyenhonggiang2407/Yang/tree/master/legacy) ·
 [Thông báo nguồn](THIRD_PARTY_NOTICES.md) · [MIT phạm vi mã mới](LICENSE)
 
 Ghi chú `@author Admin`, form và tác giả Git cũ được giữ. Mã mới có hỗ trợ AI;

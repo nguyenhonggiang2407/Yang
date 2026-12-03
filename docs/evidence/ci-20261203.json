@@ -1,0 +1,15 @@
+{
+  "applicationCommit": "56d2459e59f094092a981a5babfea04c613b68db",
+  "runId": 47054433036,
+  "runUrl": "https://github.com/nguyenhonggiang2407/Yang/actions/runs/47054433036",
+  "verifyJob": 144074165905,
+  "result": "success",
+  "windowsHostedPackaging": "not requested; portable package built and tested locally",
+  "excerpts": [
+    "2026-12-03T07:00:54.3612474Z [INFO] Tests run: 15, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.565 s -- in yangchat.net.TransportTest",
+    "2026-12-03T07:00:54.3840878Z [INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.025 s -- in yangchat.LegacySourceTest",
+    "2026-12-03T07:00:57.9472648Z [INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 3.564 s -- in yangchat.ui.DesktopFlowTest",
+    "2026-12-03T07:00:57.9754532Z [INFO] Tests run: 18, Failures: 0, Errors: 0, Skipped: 0",
+    "2026-12-03T07:00:58.8290463Z [INFO] BUILD SUCCESS"
+  ]
+}
