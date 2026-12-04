@@ -1,0 +1,3 @@
+# Progress — 2026-12-04
+
+Branch feat/yangchat-transcript-20261204, baseline 2c1cce0137d7bab3d0b51d0234acc8affd2211ac. Independent enhancement to existing YangChat; source reference mini_social_network (license not verified, no code copied). Added explicit local UTF-8 export of the visible transcript, with background disk write, file chooser and CREATE_NEW (never overwrite), plus unit test covering Unicode and existing-file protection. Export is plaintext, includes visible notices, not unsent draft; not complete chat history. No changes to protocol/auth/TLS or released ZIP. CI and GUI export acceptance pending.
