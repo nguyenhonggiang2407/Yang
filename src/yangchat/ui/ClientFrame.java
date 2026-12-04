@@ -15,6 +15,7 @@ public final class ClientFrame extends JFrame {
   private final JTextField host, port, nickname;
   private final JButton connect = Theme.button("Kết nối", "client.connect", true),
       leave = Theme.button("Rời phòng", "client.leave", false),
+      saveTranscript = Theme.button("Lưu hội thoại", "client.saveTranscript", false),
       send = Theme.button("Gửi", "client.send", true);
   private final JLabel status = Theme.label("Chưa kết nối"),
       memberCount = Theme.label("Thành viên · 0");
@@ -71,6 +72,7 @@ public final class ClientFrame extends JFrame {
     JPanel actions = Theme.panel(new FlowLayout(FlowLayout.RIGHT, 8, 0));
     actions.add(connect);
     actions.add(leave);
+    actions.add(saveTranscript);
     g.gridx = 0;
     g.gridy = 1;
     g.gridwidth = 3;
@@ -136,6 +138,7 @@ public final class ClientFrame extends JFrame {
     connect.addActionListener(e -> connectToRoom());
     leave.addActionListener(e -> disconnect());
     send.addActionListener(e -> sendMessage());
+    saveTranscript.addActionListener(e -> exportTranscript());
     nickname.addActionListener(e -> connectToRoom());
     composer.getInputMap().put(KeyStroke.getKeyStroke(KeyEvent.VK_ENTER, 0), "send");
     composer
@@ -173,6 +176,42 @@ public final class ClientFrame extends JFrame {
         "Mở server trước, nhập tên rồi kết nối. Không có tài khoản, mã hóa TLS hoặc lịch sử trên"
             + " đĩa.",
         Theme.MUTED);
+  }
+
+  private void exportTranscript() {
+    JFileChooser chooser = new JFileChooser();
+    chooser.setDialogTitle("Lưu nội dung đang hiển thị (UTF-8, không mã hóa)");
+    chooser.setSelectedFile(new java.io.File("yangchat-transcript.txt"));
+    if (chooser.showSaveDialog(this) != JFileChooser.APPROVE_OPTION) return;
+    java.nio.file.Path destination = chooser.getSelectedFile().toPath();
+    String snapshot = transcript.getText();
+    saveTranscript.setEnabled(false);
+    new SwingWorker<Void, Void>() {
+      @Override
+      protected Void doInBackground() throws Exception {
+        TranscriptExport.writeNew(destination, snapshot);
+        return null;
+      }
+
+      @Override
+      protected void done() {
+        saveTranscript.setEnabled(true);
+        if (!isDisplayable()) return;
+        try {
+          get();
+          JOptionPane.showMessageDialog(
+              ClientFrame.this, "Đã lưu nội dung hội thoại hiện tại.", "YangChat",
+              JOptionPane.INFORMATION_MESSAGE);
+        } catch (InterruptedException interrupted) {
+          Thread.currentThread().interrupt();
+        } catch (ExecutionException failure) {
+          JOptionPane.showMessageDialog(
+              ClientFrame.this,
+              "Không lưu được. Hãy chọn tên tệp mới và kiểm tra quyền ghi.",
+              "YangChat", JOptionPane.ERROR_MESSAGE);
+        }
+      }
+    }.execute();
   }
 
   public void connectToRoom() {

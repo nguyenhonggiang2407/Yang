@@ -46,6 +46,7 @@ và [verification.json](https://github.com/nguyenhonggiang2407/Yang/releases/dow
 - Bản nháp được giữ đến khi nhận echo từ server. Echo chưa chứng minh mọi người
   đã đọc tin. Tin chưa xác nhận không được tự coi là đã giao thành công.
 - Giao diện thu gọn, danh sách thành viên, thao tác bàn phím và đóng cửa sổ sạch.
+- Nhánh phát triển mới: nút **Lưu hội thoại** xuất nội dung đang hiển thị thành tệp UTF-8 cục bộ, không tự lưu và không ghi đè tệp có sẵn. Tệp không mã hóa; không chứa bản nháp chưa gửi. Chưa có trong Release 1.0.0.
 - Socket đọc/ghi ngoài Swing EDT, hàng gửi có giới hạn để client chậm không giữ cả phòng.
 
 ## Chạy từ source
